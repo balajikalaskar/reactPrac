@@ -1,0 +1,7 @@
+1. basic react setup -- done
+2. install and configure tailwindcss -- done
+3. rendering lists using .map function 
+4. conditional rendering
+5. array of five products 
+6. render products dynamically
+7. display msg if no products exist 
