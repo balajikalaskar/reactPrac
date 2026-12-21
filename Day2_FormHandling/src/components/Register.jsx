@@ -8,7 +8,6 @@ const Register = ({ flag, setUsersData }) => {
   });
 
   const handleForm = (e)=>{
-
         e.preventDefault();
         setUsersData( prev=> [...prev, formData])
          setFormData({
