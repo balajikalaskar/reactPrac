@@ -17,12 +17,15 @@ const Register = ({ flag, setUsersData }) => {
          })
   }
   
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (e)=>{
 
-    setFormData({ ...formData, [name]: value });
-    console.log(formData);
-  };
+    const {value, name} = e.target;
+
+    setUsersData((prev)=> ({
+      ...prev, [name]: value
+    }))
+
+  }
 
   return (
     <div>

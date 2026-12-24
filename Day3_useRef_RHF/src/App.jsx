@@ -1,31 +1,56 @@
 import { useRef, useState } from "react"
+import Login from "./componenets/Login";
 
 const App = () => {
 
-  const [users, setUsers] = useState([])
-  const inpRef = useRef(null)
+  const inpref = useRef({});
 
+  const [formData, setformData] = useState([]);
 
   const handleForm = (e)=>{
-  
-    const user = inpRef.current.value;
-
     e.preventDefault();
-    setUsers((prev)=> [...prev, user])
+    const user = {
+      name: inpref.current.name.value,
+      email: inpref.current.email.value,
+    }
+
+    setformData(prev => [...prev, user] );
+    
   }
-  console.log(users)
+  console.log(formData)
   
+  const [toggle, setToggle] = useState(true)
+
+  const closeLogin = ()=>{
+
+    setToggle(prev => !prev);
+  }
+  console.log(toggle)
+
   return ( 
     <div>
- 
-      <form action="" onSubmit={handleForm}>
 
-        <input type="text" placeholder="Name" ref={(e)=> inpRef.current.name = e}  className="border rounded" />
+    {toggle ? <button className="border rounded p-1 m-4 cursor-pointer" onClick={closeLogin}>Login</button> : <Login fn={closeLogin} /> }
+
+      
+      
+      
+      
+      
+      
+      <form action=""   onSubmit={handleForm}>
+
+        <input type="text" placeholder="Name" name="name"  ref={(e)=> inpref.current.name = e}  className="border rounded" />
+
+        <input type="text" placeholder="email" name="email"   className="border rounded"  ref={(e)=> inpref.current.email = e}/>
 
         <button className="border m-3 rounded" type="submit" >Submit</button>
 
-
       </form>
+
+      {/* <div>
+        {formData.map((e)=> <h3>{e.name}</h3>  )}
+      </div> */}
 
     </div>
   )
