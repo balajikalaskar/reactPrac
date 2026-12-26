@@ -1,18 +1,25 @@
 import { useForm } from "react-hook-form";
 
-const Form = ({ fn, users, setUsers }) => {
+const Form = ({ fn, users, setUsers, updatedData }) => {
   let {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    mode: "onChange",
+    defaultValues: updatedData,
+  });
   const data = (data) => {
     console.log(data);
-    setUsers((elem) => [...elem, data]);
+    let arr = [...users, data]
+    setUsers(arr);
+    localStorage.setItem("users", JSON.stringify(arr));
     reset();
     fn();
   };
+
+ 
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-950 p-4">
@@ -42,7 +49,7 @@ const Form = ({ fn, users, setUsers }) => {
               message: "Name cannot exceed 25 characters",
             },
           })}
-          value={users.name}
+          
           type="text"
           placeholder="Name"
           className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
@@ -58,7 +65,7 @@ const Form = ({ fn, users, setUsers }) => {
               message: "Invalid email address",
             },
           })}
-          value={users.email}
+          
 
           type="email"
           placeholder="Email"
@@ -71,7 +78,7 @@ const Form = ({ fn, users, setUsers }) => {
           {...register("username", {
             required: "username is required!",
           })}
-          value={users.username}
+          
 
           type="text"
           placeholder="username"

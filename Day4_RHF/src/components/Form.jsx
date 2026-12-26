@@ -1,52 +1,83 @@
 import { useForm } from "react-hook-form";
 
-const Form = ({fn}) => {
-  
+const Form = ({ fn, users, setUsers }) => {
+  let {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+  const data = (data) => {
+    console.log(data);
+    setUsers((elem) => [...elem, data]);
+    reset();
+    fn();
+  };
 
-  let {register, handleSubmit, reset, formState: {errors}} = useForm();
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-950 p-4">
-
       <button
-          type="button"
-          aria-label="Close modal"
-          className="absolute top-[42.4vh] left-[60vw] rounded-full p-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors cursor-pointer"
-          onClick={fn}
-          
-        >
-          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      <form className="w-full max-w-sm space-y-4 rounded-xl border border-gray-800 bg-gray-900 p-6 shadow-lg" onSubmit={handleSubmit((data)=> {console.log(data)} )}>
+    type="button"
+    aria-label="Close modal"
+    onClick={fn}
+    className="absolute right-3 top-3 z-10 text-white"
+  >
+    ✕
+  </button>
+      <form
+        className="w-full max-w-sm space-y-4 rounded-xl border border-gray-800 bg-gray-900 p-6 shadow-lg"
+        onSubmit={handleSubmit(data)}
+      >
         <h2 className="text-xl font-bold text-white">Register</h2>
 
         <input
-          {...register("Name")}
+          {...register("name", {
+            required: "Name is required!",
+            minLength: {
+              value: 3,
+              message: "Name should be between 3 to 25 chars",
+            },
+            maxLength: {
+              value: 25,
+              message: "Name cannot exceed 25 characters",
+            },
+          })}
           type="text"
           placeholder="Name"
           className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
         />
 
+        <p className="text-red-600"> {errors.name?.message} </p>
+
         <input
-          {...register("Email")}
+          {...register("email", {
+            required: "Email is required!",
+            pattern: {
+              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: "Invalid email address",
+            },
+          })}
           type="email"
           placeholder="Email"
           className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
         />
 
-          <input
-          {...register("Role")}
+        <p className="text-white"> {errors.email?.message} </p>
+
+        <input
+          {...register("username", {
+            required: "username is required!",
+          })}
           type="text"
-          placeholder="Role"
+          placeholder="username"
           className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-400 focus:border-blue-500 focus:outline-none"
         />
-        
-        
+
+        <p className="text-white"> {errors.username?.message} </p>
 
         <button
           type="submit"
-          className="w-full rounded-lg bg-blue-600 py-2 text-sm font-semibold text-white hover:bg-blue-500"
+          className="w-full rounded-lg bg-blue-600 py-2 text-sm font-semibold text-white hover:bg-blue-500" 
         >
           Sign Up
         </button>
