@@ -94,6 +94,7 @@ const Form = ({ fn, users, setUsers, updatedData }) => {
           Sign Up
         </button>
       </form>
+      <button>cancel</button>
     </div>
   );
 };
