@@ -1,4 +1,5 @@
 import React from 'react'
+import { Outlet } from 'react-router'
 const Home = () => {
   
 
@@ -8,7 +9,7 @@ const Home = () => {
     <div>Home
                 <button  > This is Homeeeeeeeeeeeeeeeeeee's childrennnnn</button>
 
-       
+       <Outlet></Outlet>
     </div>
   )
 }
